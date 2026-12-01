@@ -15,6 +15,7 @@ dist/
 build/
 client/dist/
 server/dist/
+*.tsbuildinfo
 
 # Prisma generated client
 server/src/generated/
