@@ -53,7 +53,7 @@ async function main() {
   try {
     console.log('\n=== RateNest: Create Initial System Administrator ===\n');
 
-    const rawName = await promptText(rl, 'Full Name (20-60 characters): ');
+    const rawName = await promptText(rl, 'Full Name (2-60 characters): ');
     const name = nameSchema.parse(rawName);
 
     const rawEmail = await promptText(rl, 'Email Address: ');

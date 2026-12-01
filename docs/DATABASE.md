@@ -15,7 +15,7 @@ erDiagram
 
     User {
         uuid id PK
-        string name "20-60 chars"
+        string name "2-60 chars"
         string email UK "lowercase"
         string passwordHash
         string address "max 400 chars"
@@ -26,7 +26,7 @@ erDiagram
 
     Store {
         uuid id PK
-        string name "20-60 chars"
+        string name "2-60 chars"
         string email UK "lowercase"
         string address "max 400 chars"
         uuid ownerId FK "nullable, unique"

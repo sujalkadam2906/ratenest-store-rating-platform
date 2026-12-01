@@ -6,7 +6,7 @@ export type UserRole = z.infer<typeof RoleEnum>;
 export const nameSchema = z
   .string()
   .trim()
-  .min(20, 'Name must be at least 20 characters')
+  .min(2, 'Name must be at least 2 characters')
   .max(60, 'Name must be at most 60 characters');
 
 export const emailSchema = z

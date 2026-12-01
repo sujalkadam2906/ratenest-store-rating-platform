@@ -23,7 +23,7 @@
 - **Consistency:** All three roles share the same layout shell, spacing tokens, card borders, and table styling.
 
 ## 5. Components & States
-- **Forms:** Every field has an explicit `<label>`, live inline Zod validation messages, and character counters on Name (`20–60`) and Address (`max 400`).
+- **Forms:** Every field has an explicit `<label>`, live inline Zod validation messages, and character counters on Name (`2–60`) and Address (`max 400`).
 - **Tables & Mobile:** Desktop uses `DataTable` with sortable column headers and pagination; mobile (`< 768px`) renders responsive cards or horizontally-safe stacked rows without page-level horizontal overflow.
 - **Feedback:** Every async view provides `LoadingSkeleton`, `EmptyState`, and `ErrorState`. Mutations provide `Toast` feedback.
 - **Motion:** Subtle 150ms fade/translate-Y transitions (`prefers-reduced-motion: reduce` disables motion).

@@ -85,12 +85,12 @@ export const AdminNewStorePage: React.FC = () => {
             label="Store Name"
             htmlFor="store-name"
             error={errors.name?.message}
-            charCount={{ current: nameValue.trim().length, min: 20, max: 60 }}
+            charCount={{ current: nameValue.trim().length, min: 2, max: 60 }}
             required
           >
             <Input
               id="store-name"
-              placeholder="Enter store name (20 to 60 characters)"
+              placeholder="Enter store name (2 to 60 characters)"
               hasError={Boolean(errors.name)}
               {...register('name')}
             />

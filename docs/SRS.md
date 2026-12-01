@@ -31,7 +31,7 @@ RateNest is a full-stack web application built with React 19, TypeScript, Expres
 - **FR-017:** View rating submissions for their assigned store (`GET /api/owner/ratings`) showing User Name, User Email, Submitted Rating, and Submission Date.
 
 ## 3. Validation Requirements (Zod — Shared Frontend & Backend)
-- **VR-001 (Name):** Trimmed string, 20 to 60 characters inclusive. Applied to User Name and Store Name.
+- **VR-001 (Name):** Trimmed string, 2 to 60 characters inclusive. Applied to User Name and Store Name.
 - **VR-002 (Email):** Trimmed valid email address, normalized to lowercase.
 - **VR-003 (Address):** Trimmed string, maximum 400 characters.
 - **VR-004 (Password):** 8 to 16 characters, at least 1 uppercase letter (`[A-Z]`), at least 1 special character (`[^A-Za-z0-9]`).

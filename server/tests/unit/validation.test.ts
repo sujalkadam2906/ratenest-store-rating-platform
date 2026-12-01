@@ -9,20 +9,32 @@ import {
 } from '../../src/lib/validation.js';
 
 describe('Assignment Validation Rules', () => {
-  describe('nameSchema (20-60 chars)', () => {
-    it('rejects names shorter than 20 characters after trimming', () => {
-      const res = nameSchema.safeParse('   Too Short Name   ');
-      expect(res.success).toBe(false);
+  describe('nameSchema (2-60 chars)', () => {
+    it('accepts "Sujal Sunil Kadam" and valid short names', () => {
+      expect(nameSchema.safeParse('Sujal Sunil Kadam').success).toBe(true);
+      expect(nameSchema.safeParse('Li').success).toBe(true);
+      expect(nameSchema.safeParse('Ana').success).toBe(true);
     });
 
-    it('accepts names between 20 and 60 characters', () => {
-      const valid20 = 'A'.repeat(20);
-      const valid60 = 'B'.repeat(60);
-      expect(nameSchema.safeParse(valid20).success).toBe(true);
-      expect(nameSchema.safeParse(valid60).success).toBe(true);
+    it('preserves spaces, hyphens, apostrophes, and international characters', () => {
+      expect(nameSchema.safeParse("Jean-Luc O'Connor").success).toBe(true);
+      expect(nameSchema.safeParse('José María Álvarez').success).toBe(true);
     });
 
-    it('rejects names longer than 60 characters', () => {
+    it('accepts names up to 60 characters and trims whitespace', () => {
+      const res = nameSchema.safeParse('   Sujal Sunil Kadam   ');
+      expect(res.success).toBe(true);
+      if (res.success) {
+        expect(res.data).toBe('Sujal Sunil Kadam');
+      }
+      expect(nameSchema.safeParse('B'.repeat(60)).success).toBe(true);
+    });
+
+    it('rejects empty, whitespace-only, 1-character, and >60-character names', () => {
+      expect(nameSchema.safeParse('').success).toBe(false);
+      expect(nameSchema.safeParse('     ').success).toBe(false);
+      expect(nameSchema.safeParse('A').success).toBe(false);
+      expect(nameSchema.safeParse(' A ').success).toBe(false);
       expect(nameSchema.safeParse('C'.repeat(61)).success).toBe(false);
     });
   });

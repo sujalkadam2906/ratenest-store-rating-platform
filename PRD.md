@@ -40,7 +40,7 @@ Customers need a straightforward, trustworthy way to discover local or registere
    - Displays assigned Store Name, Average Rating, Total Ratings, and a table of rating submissions (User Name, User Email, Submitted Rating, Submission Date).
 
 ## 6. Mandatory Validation Rules (Assignment Constraints)
-- **Name (User & Store):** Minimum 20 characters, Maximum 60 characters.
+- **Name (User & Store):** Minimum 2 characters, Maximum 60 characters.
 - **Address:** Maximum 400 characters.
 - **Password:** Minimum 8 characters, Maximum 16 characters, at least 1 uppercase letter, at least 1 special character.
 - **Email:** Standard email format validation, stored normalized in lowercase.

@@ -54,7 +54,33 @@ describe.skipIf(!hasTestDb)('RateNest Backend Integration Tests (Isolated Test D
     await pool.end();
   });
 
-  it('1-3. Registers normal user and ignores SYSTEM_ADMIN / STORE_OWNER role tampering', async () => {
+  it('1-3. Registers normal user (including 2-60 char names like "Sujal Sunil Kadam") and ignores role tampering', async () => {
+    const shortValid = await request(app).post('/api/auth/register').send({
+      name: 'Sujal Sunil Kadam',
+      email: 'sujal.kadam.reg@ratenest.test',
+      address: '100 Main Street',
+      password: 'UserPass!2026',
+    });
+    expect(shortValid.status).toBe(201);
+    expect(shortValid.body.user.name).toBe('Sujal Sunil Kadam');
+    expect(shortValid.body.user.role).toBe('NORMAL_USER');
+
+    const oneCharRejected = await request(app).post('/api/auth/register').send({
+      name: 'A',
+      email: 'too.short@ratenest.test',
+      address: '100 Main Street',
+      password: 'UserPass!2026',
+    });
+    expect(oneCharRejected.status).toBe(400);
+
+    const whitespaceRejected = await request(app).post('/api/auth/register').send({
+      name: '     ',
+      email: 'ws@ratenest.test',
+      address: '100 Main Street',
+      password: 'UserPass!2026',
+    });
+    expect(whitespaceRejected.status).toBe(400);
+
     const res1 = await request(app).post('/api/auth/register').send({
       name: 'Normal User Integration Test',
       email: 'normal.user@ratenest.test',
@@ -269,7 +295,7 @@ describe.skipIf(!hasTestDb)('RateNest Backend Integration Tests (Isolated Test D
     expect(dash.status).toBe(200);
     expect(dash.body.totalStores).toBe(2);
     expect(dash.body.totalRatings).toBe(1);
-    expect(dash.body.totalUsers).toBe(7);
+    expect(dash.body.totalUsers).toBe(8);
   });
 
   it('6-7. Changes password and logs out', async () => {

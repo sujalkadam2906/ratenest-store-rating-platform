@@ -45,15 +45,22 @@ describe('RateNest Frontend Components', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  it('validates RegisterPage name length and password rules inline', async () => {
+  it('validates RegisterPage name length (2-60 chars) and password rules inline', async () => {
     renderWithProviders(<RegisterPage />);
 
     const nameInput = screen.getByLabelText(/Full Name/i);
-    fireEvent.change(nameInput, { target: { value: 'Short' } });
+    fireEvent.change(nameInput, { target: { value: 'A' } });
     fireEvent.blur(nameInput);
 
     await waitFor(() => {
-      expect(screen.getByText(/Name must be at least 20 characters/i)).toBeInTheDocument();
+      expect(screen.getByText(/Name must be at least 2 characters/i)).toBeInTheDocument();
+    });
+
+    fireEvent.change(nameInput, { target: { value: 'Sujal Sunil Kadam' } });
+    fireEvent.blur(nameInput);
+
+    await waitFor(() => {
+      expect(screen.queryByText(/Name must be at least 2 characters/i)).not.toBeInTheDocument();
     });
 
     const passwordInput = screen.getByLabelText(/^Password/i);
