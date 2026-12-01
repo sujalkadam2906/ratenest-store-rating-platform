@@ -24,5 +24,8 @@ npm start
 - **Database:** Managed PostgreSQL instance linked via `DATABASE_URL`.
 - **Trust Proxy:** Express `app.set('trust proxy', 1)` is enabled in production so `Secure` cookies work behind reverse proxies/TLS termination.
 
-## 5. Status Note
-This document provides deployment instructions and configuration. No external paid cloud services have been provisioned.
+## 5. Live Deployment Status
+- **Live URL:** https://ratenest-lwgw.onrender.com/
+- **Hosting:** Render Web Service (Free tier, configured via `render.yaml`, single-origin Express 5 serving `client/dist` + `/api`)
+- **Database:** Neon PostgreSQL (`production` branch, pooled `DATABASE_URL` with `sslmode=require`)
+- **Free-Tier Limitations:** Render free web services spin down after 15 minutes of inactivity (first request after idle takes ~30–50s cold start), and Neon free compute scales to zero when idle.
